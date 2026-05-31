@@ -42,6 +42,18 @@ describe('Testes da classe servicoDePagamento', () =>{
         assert.equal(pagamento.categoria, 'padrao')
     });
 
+    it('Validar que ao realizar um pagamento igual a 100.00 a categoria dele é igual a padrao', () => {
+        const servicoDePagamento = new ServicoDePagamento();
+        const codigoDeBarras = '9090-9090-9090'
+        const empresa = 'Netflix'
+        const valor = 100.00
+
+        servicoDePagamento.pagar(codigoDeBarras, empresa, valor);
+        const pagamento = servicoDePagamento.consultar();
+
+        assert.equal(pagamento.categoria, 'padrao')
+    });
+
     it('Validar que a função consulta retorna de fato o ultimo pagamento', () => {
         const servicoDePagamento = new ServicoDePagamento();
         
